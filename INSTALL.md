@@ -40,6 +40,8 @@ codex plugin marketplace add .
 node plugins/codex-agents-workflow/scripts/install-local.mjs
 ```
 
+Starting with 1.2.8, the workbench checks the latest stable GitHub release. Click **Update to v…** to download, verify and install it in a separate directory. Your checkout and running version stay intact. Reconnect the plugin to use the new version. If the host has no reconnect action, restart Codex after current runs finish. For 1.2.7 and earlier, follow the manual update steps below once.
+
 For an existing checkout, verify its origin and worktree first. Update a clean `main` with `git pull --ff-only`; preserve local edits and report a divergence instead of resetting it. Reuse a matching marketplace registration. The installer invokes `codex plugin add codex-agents-workflow@codex-agents-workflow`, registers the plugin-owned `caw_native_builtins` context profile, and retires verified obsolete plugin-cache versions after installation succeeds. Use this wrapper so the profile is installed too.
 
 Inspect the installer's JSON result: it must report `installed: true` and a successful native context profile registration. Treat a nonzero exit as a failure. Do not manufacture installed-plugin records or edit a configuration version number to force acceptance.

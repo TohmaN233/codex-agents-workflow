@@ -40,6 +40,8 @@ codex plugin marketplace add .
 node plugins/codex-agents-workflow/scripts/install-local.mjs
 ```
 
+从 1.2.8 起，工作台会检查 GitHub 最新正式版。有新版本时，点击右上角的「更新至 v…」即可下载、校验和安装。安装使用独立目录，保留本地源码和正在运行的旧版。安装后重新连接插件即可使用新版本。若当前宿主没有重连入口，请在任务结束后重启 Codex。1.2.7 及更早版本需先按下方步骤升级一次。
+
 已经有仓库时，先确认 origin 和工作区状态。干净的 `main` 使用 `git pull --ff-only` 更新；保留本地修改，发生分歧时报告，不能直接重置。复用已经匹配的 marketplace 注册。安装脚本会调用 `codex plugin add codex-agents-workflow@codex-agents-workflow`，注册插件拥有的 `caw_native_builtins` 上下文配置，并在安装成功后清理核实身份的旧插件缓存版本。使用这个脚本才能一并安装上下文配置。
 
 检查脚本的 JSON 结果：应包含 `installed: true` 和成功的原生上下文配置注册。非零退出即安装失败。不要手写已安装插件记录，也不要修改配置版本号来强行通过。
